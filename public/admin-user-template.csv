@@ -1,0 +1,3 @@
+email,name,role,department,studentId,tempPassword
+ada.lovelace@example.edu,Ada Lovelace,student,Mathematics,S1001,
+grace.hopper@example.edu,Grace Hopper,staff,Computing,S1002,

@@ -1,0 +1,48 @@
+{
+  "name": "campus-lost-found",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "node node_modules/next/dist/bin/next dev",
+    "build": "node node_modules/next/dist/bin/next build",
+    "start": "node node_modules/next/dist/bin/next start",
+    "lint": "node node_modules/eslint/bin/eslint.js",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
+    "embed:posts": "node --env-file-if-exists=.env.local scripts/embed-posts.mjs",
+    "clean:seed": "node --env-file-if-exists=.env.local scripts/clean-seed.mjs",
+    "check:auth": "node --env-file-if-exists=.env.local scripts/check-auth.mjs",
+    "check:posts": "node --env-file-if-exists=.env.local scripts/check-posts.mjs",
+    "check:photos": "node --env-file-if-exists=.env.local scripts/check-photos.mjs",
+    "check:upload": "node scripts/check-upload.mjs",
+    "check:mail": "node --env-file-if-exists=.env.local scripts/check-mail.mjs",
+    "check:unread": "node --env-file-if-exists=.env.local scripts/check-unread.mjs",
+    "check:match": "node --env-file-if-exists=.env.local scripts/check-match.mjs",
+    "check:admin": "node --env-file-if-exists=.env.local scripts/check-admin.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.2.12",
+    "mongoose": "^9.10.4",
+    "next": "16.3.8",
+    "nodemailer": "^10.0.15",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

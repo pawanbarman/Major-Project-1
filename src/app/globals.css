@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-jetbrains, ui-monospace, SFMono-Regular, monospace);
+
+  /* Single dark theme: the particle backdrop is always behind, so surfaces are
+     translucent glass over it. `surface` is the panel/input fill (near-solid for
+     readability); `.glass` and `.glass-card` add the blur for floating layers. */
+  --color-surface: rgba(18, 18, 18, 0.82);
+  --color-card: rgba(18, 18, 18, 0.72);
+
+  /* Light accent on dark: brand buttons are white-on-black. */
+  --color-brand: #fafafa;
+  --color-brand-dark: #e5e5e5;
+  --color-brand-ink: #0a0a0a;
+  --color-brand-soft: #242424;
+
+  /* 0-15-20-25… gray scale on a black page. */
+  --color-neutral-50: #000000;
+  --color-neutral-100: #141414;
+  --color-neutral-200: #262626;
+  --color-neutral-300: #3d3d3d;
+  --color-neutral-400: #595959;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #a3a3a3;
+  --color-neutral-700: #d4d4d4;
+  --color-neutral-800: #e5e5e5;
+  --color-neutral-900: #fafafa;
+
+  --color-lost: #dc2626;
+  --color-lost-soft: #38191a;
+  --color-found: #16a34a;
+  --color-found-soft: #122a1c;
+
+  --color-red-50: #351414;
+  --color-red-100: #432120;
+  --color-red-200: #562c2a;
+  --color-red-300: #6a3733;
+  --color-red-700: #efb3ad;
+  --color-red-800: #f3c2bd;
+
+  --color-emerald-50: #0f2418;
+  --color-emerald-100: #173324;
+  --color-emerald-200: #21523a;
+  --color-emerald-700: #8ad3a8;
+  --color-emerald-900: #b3e6c7;
+}
+
+html {
+  color-scheme: dark;
+  background-color: #000000;
+}
+
+body {
+  color: var(--color-neutral-900);
+  font-family: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display headings in Playfair serif for the template's editorial look;
+   body copy stays Inter. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-playfair, Georgia, "Times New Roman", serif);
+  letter-spacing: -0.01em;
+}
+
+.font-serif-elegant {
+  font-family: var(--font-playfair, Georgia, serif);
+}
+
+/* Native <option> popups ignore the select's background in several browsers,
+   so theme them explicitly or the dark-mode list is white-on-white. */
+select option {
+  background-color: #141414;
+  color: #fafafa;
+}
+
+/* --- Glass system: floating surfaces over the particle backdrop --- *
+ * Lists, menus and the nav lean nearly solid so text stays easy to read;
+ * cards are a touch more see-through so the backdrop still shows. */
+.glass {
+  background: rgba(20, 20, 20, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.glass-card {
+  border-radius: 1.5rem;
+  background: rgba(20, 20, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card-creative {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.card-creative:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(255, 255, 255, 0.04);
+}
+
+.text-shiny {
+  background-image: linear-gradient(120deg, #ffffff 30%, #666 50%, #ffffff 70%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: text-shiny 4s linear infinite;
+}
+
+@keyframes text-shiny {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
+}
+
+.text-gradient {
+  background-image: linear-gradient(135deg, #fafafa, #d4d4d4, #a3a3a3);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: gradient-flow 6s ease infinite;
+}
+
+@keyframes gradient-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* One-shot grow when the unread count goes up. */
+@keyframes unread-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.unread-bump {
+  animation: unread-bump 0.6s ease-out;
+}
+
+/* --- Monochrome square scrollbar (light on the dark canvas) --- */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ffffff;
+  border-radius: 0 !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #e5e5e5 !important;
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner {
+  display: none !important;
+}
