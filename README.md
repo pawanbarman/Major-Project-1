@@ -149,4 +149,4 @@ not meet that requirement, so use a host with a persistent volume, or switch
 photos to object storage before deploying there.
 
 Before the first shared deployment, rotate any database password or API key
-that has been pasted into a chat, a log, or a screenshot.
+that has been pasted into a chat, a log, or a screenshot.# Major-Project-1
